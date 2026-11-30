@@ -1,0 +1,9 @@
+# Local device proprietary vendor pulls (do not commit)
+device_libs/
+
+# Compiled binaries
+probe_btusb
+test_fwload
+*.so
+*.o
+*.zip
