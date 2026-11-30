@@ -1,0 +1,12 @@
+allow hal_bluetooth_default device dir *
+allow hal_bluetooth_default usb_device dir *
+allow hal_bluetooth_default usb_device chr_file *
+allow hal_bluetooth_default sysfs dir *
+allow hal_bluetooth_default sysfs lnk_file *
+allow hal_bluetooth_default sysfs file *
+allow hal_bluetooth_default sysfs_usb dir *
+allow hal_bluetooth_default sysfs_usb lnk_file *
+allow hal_bluetooth_default sysfs_usb file *
+allow hal_bluetooth_default vendor_file file *
+allow hal_bluetooth_default vendor_firmware_file dir *
+allow hal_bluetooth_default vendor_firmware_file file *

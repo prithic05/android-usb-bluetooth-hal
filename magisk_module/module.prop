@@ -1,0 +1,6 @@
+id=btusb-ub500-hal
+name=TP-Link UB500 Plus USB Bluetooth HAL (ginkgo)
+version=v1.1.0
+versionCode=10100
+author=Antigravity
+description=Routes Android Bluetooth HCI over USB directly to TP-Link UB500 Plus (RTL8761BU, 2357:0604) with software A2DP for LHDC v5 192kHz/1000kbps and automatic hotplug switching + fallback to internal Qualcomm BT.
