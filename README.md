@@ -35,8 +35,14 @@ Android kernels rarely enable `CONFIG_BT_HCIBTUSB`, and kernels with `CONFIG_MOD
    * When the USB dongle is unplugged, `initialize()` falls back cleanly to the original Qualcomm Bluetooth HAL.
 2. **Magisk Module (`magisk_module/`)**
    * `post-fs-data.sh` & `sepolicy.rule`: Grants `hal_bluetooth_default` access to `/dev/bus/usb`, `/sys/bus/usb/devices`, and `/vendor/firmware/rtl_bt` via `magiskpolicy --live`.
-   * `service.sh`: Watches for hotplugged `2357:0604` devices, sets permissions (`0666`), disables USB autosuspend (`power/control = on`) on the dongle and parent USB hubs, and forces `persist.bluetooth.a2dp_offload.disabled=true`.
+   * `service.sh`: Watches for `2357:0604` plug-in / unplug transitions every 2 seconds, sets permissions (`0666`), disables USB autosuspend (`power/control = on`) on the dongle and parent USB hubs, forces `persist.bluetooth.a2dp_offload.disabled=true`, and automatically restarts the Bluetooth HAL so plugging or unplugging switches between the TP-Link UB500 Plus and internal Qualcomm Bluetooth in ~3–4 seconds without rebooting.
    * `system.prop`: Disables Qualcomm hardware A2DP offload so Android’s software A2DP encoder (including LHDC v5) streams raw ACL packets over USB HCI.
+
+---
+
+## Known Notes / Tips
+
+* **Direct OTG Adapter Recommended:** Multi-port USB-C PD hubs (e.g., 8-in-1 hubs reporting `Powered cable w/ sink`) can cause the Redmi Note 8 (`ginkgo`) 4.14 `msm-dwc3` kernel driver to get stuck in `host` mode after hot-unplugging without re-starting `xhci-hcd`. Using a simple passive USB-C OTG adapter avoids this and draws significantly less battery. If a PD hub gets stuck, briefly plugging in a standard USB-C charger for 1–2 seconds resets the controller out of stuck host mode.
 
 ---
 
