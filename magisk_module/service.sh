@@ -24,8 +24,9 @@ prep_ub500() {
     fi
     [ -w "$d/power/control" ] && echo on > "$d/power/control" 2>/dev/null
     [ -w "$d/power/autosuspend_delay_ms" ] && echo -1 > "$d/power/autosuspend_delay_ms" 2>/dev/null
+    # Only keep parent USB hubs awake (must have idVendor) — NEVER touch platform ssusb/dwc3!
     parent=$(dirname "$(readlink -f "$d")")
-    while [ "$parent" != "/" ] && [ -d "$parent/power" ]; do
+    while [ "$parent" != "/" ] && [ -f "$parent/idVendor" ]; do
         [ -w "$parent/power/control" ] && echo on > "$parent/power/control" 2>/dev/null
         parent=$(dirname "$parent")
     done
